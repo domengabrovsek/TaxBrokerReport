@@ -76,8 +76,8 @@ TEST(ReferenceCatalogueTest, TheEmbeddedReliefStatementsAreAllDividendTexts) {
 }
 
 TEST(ReferenceCatalogueTest, EmbeddedPayersHaveNoKindNoVerificationDateAndTheUpstreamSource) {
-    // Every row is upstream's except the Krka row: its tax number was corrected by hand, so its
-    // source is `manual` (the ISIN still came from upstream).
+    // Every row is upstream's except two corrected by hand, so their source is `manual` (the ISIN
+    // still came from upstream or Wikidata): the Krka tax number and the Apple address.
     const ReferenceCatalogue& catalogue = referenceCatalogue();
     std::size_t manualRows = 0;
 
@@ -87,7 +87,7 @@ TEST(ReferenceCatalogueTest, EmbeddedPayersHaveNoKindNoVerificationDateAndTheUps
         EXPECT_FALSE(entry.mVerifiedOn.has_value());
         EXPECT_EQ(entry.mSource.mFile, "payers.csv");
 
-        if (entry.mIsin == "SI0031102120")
+        if (entry.mIsin == "SI0031102120" || entry.mIsin == "US0378331005")
         {
             EXPECT_EQ(entry.mSource.mSource, "manual");
             ++manualRows;
@@ -98,7 +98,7 @@ TEST(ReferenceCatalogueTest, EmbeddedPayersHaveNoKindNoVerificationDateAndTheUps
         }
     }
 
-    EXPECT_EQ(manualRows, 1U);
+    EXPECT_EQ(manualRows, 2U);
 }
 
 TEST(ReferenceCatalogueTest, EveryEmbeddedPayerHasAnIsinFromUpstreamOrWikidata) {

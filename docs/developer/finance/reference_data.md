@@ -194,7 +194,9 @@ The three upstream XML files were read once with an XML parser and written as th
   became `IE`, the 2-letter code every other row uses.
 - Every row has `source` set to `ib-edavki` and `source_revision` set to the revision above, except
   the Krka row (see "Slovenian company" above): its tax number was corrected by hand, so its
-  `source` is `manual` and its `source_revision` is empty.
+  `source` is `manual` and its `source_revision` is empty. The Apple Inc row is `manual` the same
+  way: its address was corrected by hand to the business address in the SEC EDGAR filer record
+  (CIK 0000320193), whose EIN matches the row's tax number.
 
 After the ISIN lookup ("How the ISINs were found"), the `ibkr_conid` column was removed from
 `payers.csv` and the column `isin_source` added. The rows keep upstream order: first the 299
